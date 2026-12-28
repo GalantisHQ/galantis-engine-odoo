@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.galantis.engine</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='emails']" position="before">
+                <block title="Galantis Engine" id="galantis_engine">
+                    <setting id="galantis_engine_connect" string="Send email from your own domain"
+                             help="Paste your API key. Odoo then sets up the mail server by itself.">
+                        <div class="alert alert-warning mt-2 mb-2" role="alert" invisible="not galantis_engine_sandbox">
+                            <strong>Test mode: nobody gets an email.</strong>
+                            Everything in Odoo works as always. Paste a production key when you are ready.
+                        </div>
+                        <div class="mt-2" invisible="not galantis_engine_connected or galantis_engine_sandbox">
+                            <span class="badge text-bg-success">Connected</span>
+                            <span class="ms-2">Odoo sends from </span><field name="galantis_engine_from" class="d-inline fw-bold"/>
+                        </div>
+                        <div class="row mt-3">
+                            <label for="galantis_engine_key" class="col-lg-3 o_light_label"/>
+                            <field name="galantis_engine_key" password="True" class="col-lg-9"
+                                   options="{'autocomplete': 'new-password', 'placeholder_field': 'galantis_engine_hint'}"
+                                   placeholder="Paste your key here"/>
+                            <field name="galantis_engine_hint" invisible="1"/>
+                        </div>
+                        <div class="row mt-2">
+                            <label for="galantis_engine_domain" class="col-lg-3 o_light_label"/>
+                            <field name="galantis_engine_domain" class="col-lg-9" placeholder="Only if we ask"/>
+                        </div>
+                        <div class="mt-3">
+                            <button name="action_galantis_engine_connect" type="object" noSaveDialog="true" class="btn-primary me-2"
+                                    string="Check and connect"/>
+                            <button name="action_galantis_engine_test" type="object" noSaveDialog="true" class="btn-secondary"
+                                    string="Send a test to myself" invisible="not galantis_engine_connected"/>
+                        </div>
+                        <div class="text-muted mt-3">
+                            No key yet? Make one in the
+                            <a href="https://console.engine.galantis.com/sign-up" target="_blank" rel="noopener">console of Galantis Engine</a>.
+                            Once you connect, Odoo sends its emails to Galantis Engine, a service of DigiFist BV in Belgium:
+                            the addresses, the subject, the text and the files.
+                            <a href="https://www.galantis.com/engine/legal/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+                        </div>
+                    </setting>
+                    <setting id="galantis_engine_after" string="See what arrived" invisible="not galantis_engine_connected"
+                             help="The envelope next to a message shows whether the email was delivered or came back. An address that doesn't exist goes on the blacklist of Odoo.">
+                        <div class="mt-2" invisible="galantis_engine_reports">
+                            <span class="badge text-bg-success">On</span>
+                        </div>
+                        <div class="alert alert-info mt-2" role="alert" invisible="not galantis_engine_reports">
+                            <field name="galantis_engine_reports"/>
+                        </div>
+                        <div class="mt-2" invisible="not galantis_engine_mailings"><field name="galantis_engine_mailings"/></div>
+                        <div class="mt-2">
+                            <button name="%(action_galantis_engine_email)d" type="action" class="btn-link" string="Every email and what became of it"/>
+                        </div>
+                        <div>
+                            <button name="action_galantis_engine_disconnect" type="object" noSaveDialog="true" class="btn-link text-danger" string="Disconnect"
+                                    confirm="Odoo goes back to the mail server it had before. Go on?"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
