@@ -25,7 +25,7 @@
                             <field name="galantis_engine_hint" invisible="1"/>
                         </div>
                         <div class="row mt-2">
-                            <label for="galantis_engine_domain" class="col-lg-3 o_light_label"/>
+                            <label for="galantis_engine_domain" class="col-lg-3 o_light_label text-nowrap"/>
                             <field name="galantis_engine_domain" class="col-lg-9" placeholder="Only if we ask"/>
                         </div>
                         <div class="mt-3">
