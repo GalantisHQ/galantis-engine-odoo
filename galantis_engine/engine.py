@@ -13,7 +13,7 @@ import requests
 _logger = logging.getLogger(__name__)
 
 BASE = 'https://api.engine.galantis.com/api/v1'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 CONSOLE = 'https://console.engine.galantis.com'
 
 MOST_COPIES = 10
