@@ -1,4 +1,10 @@
+[![Galantis Engine for Odoo](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-odoo/main/.github/cover.png)](https://www.galantis.com/engine/odoo)
+
 # Galantis Engine for Odoo
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+
+[Guide for Odoo](https://www.galantis.com/engine/odoo) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
 Sends the email of Odoo through [Galantis Engine](https://www.galantis.com/engine) from your own domain, and shows in the chatter whether it arrived. For Odoo 19 (branch `19.0`) and Odoo 20 (branch `20.0`). It needs no other package.
 
@@ -26,6 +32,13 @@ The key is stored in the mail server, where only administrators can read it, as 
 
     odoo -d test -i galantis_engine --test-tags /galantis_engine --stop-after-init
 
+## Documentation and help
+
+- [Galantis Engine for Odoo](https://www.galantis.com/engine/odoo): how it works, with examples
+- [Documentation](https://www.galantis.com/engine/docs) and [every error with its fix](https://www.galantis.com/engine/messaging/errors)
+- For AI assistants and coding agents: [llms.txt](https://www.galantis.com/engine/llms.txt). Every page of the documentation is also there as Markdown: add `.md` to its address
+- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-odoo/issues)
+
 ## License
 
-MIT
+[MIT](LICENSE). Galantis is a trade name of DigiFist BV, Antwerp, Belgium. Odoo is a trademark of its owner. This app is made by Galantis, not by Odoo.

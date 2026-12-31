@@ -1,9 +1,9 @@
 {
     'name': 'Galantis Engine',
     'summary': 'Send every Odoo email from your own domain, and see in the chatter whether it arrived',
-    'version': '1.0.1',
+    'version': '1.0.2',
     'category': 'Productivity/Email',
-    'author': 'Galantis',
+    'author': 'Galantis Engine',
     'website': 'https://www.galantis.com/engine/odoo',
     'support': 'support@galantis.com',
     'license': 'Other OSI approved licence',
@@ -13,9 +13,9 @@ Sends the email of Odoo through Galantis Engine and shows in the chatter what be
 Email delivery from your own domain: every quotation email, invoice email, order confirmation, meeting
 invitation, password link and login code. Each one is signed with DKIM for your domain.
 
-Email status next to each message: delivered, bounced or reported as spam. A failed email turns the
-envelope red, and a click shows who did not get it. A bounced email puts the address on the blacklist of
-Odoo. Every email stands in one email log.
+Email status next to each message: delivered, bounced or reported as spam. When an email fails, the sign
+next to the message turns red, and a click shows who did not get it. A bounced email puts the address on
+the blacklist of Odoo. Every email stands in one email log.
 
 No SMTP settings: paste one API key, and the app makes the outgoing mail server for you. It sends over
 HTTPS, so it also works where a host blocks the ports of an SMTP server.
@@ -32,12 +32,9 @@ files. Privacy policy: https://www.galantis.com/engine/legal/privacy-policy
         'views/galantis_engine_email_views.xml',
         'views/res_config_settings_views.xml',
     ],
-    'images': [
-        'static/description/cover.png',
-        'static/description/settings_screenshot.png',
-        'static/description/chatter_screenshot.png',
-        'static/description/log_screenshot.png',
-    ],
+    # The cover alone: from a longer list the store shows the first picture whose name ends in
+    # "_screenshot" on the card of the app, in place of the cover.
+    'images': ['static/description/cover.png'],
     'uninstall_hook': 'uninstall_hook',
     'installable': True,
 }
