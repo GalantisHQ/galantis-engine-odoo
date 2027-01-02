@@ -8,6 +8,24 @@
 
 Sends the email of Odoo through [Galantis Engine](https://www.galantis.com/engine) from your own domain, and shows in the chatter whether it arrived. For Odoo 19 (branch `19.0`) and Odoo 20 (branch `20.0`). It needs no other package.
 
+## Test it on your own machine
+
+Start Mocksend, and leave it open:
+
+```bash
+npx mocksend
+```
+
+Then start Odoo with its mail going there, and leave the app unconnected:
+
+```bash
+odoo -d test --smtp=127.0.0.1 --smtp-port=1025
+```
+
+Each email lands in [Mocksend by Galantis Engine](https://github.com/GalantisHQ/galantis-engine-mocksend), and nobody gets it. You read it at http://127.0.0.1:4800. Odoo hands it over by SMTP, so this app is not in between. For an Odoo in Docker Desktop, write `host.docker.internal` in place of `127.0.0.1`.
+
+A database where the app is connected sends for real, and so does a copy of it.
+
 ## Set it up
 
 1. Verify your domain in the [console of Galantis Engine](https://console.engine.galantis.com), and make an API key with Full access.
